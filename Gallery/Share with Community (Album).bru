@@ -1,0 +1,48 @@
+meta {
+  name: Share with Community (Album)
+  type: http
+  seq: 12
+}
+
+post {
+  url: https://api.imgur.com/3/gallery/album/{{albumHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:multipart-form {
+  title: Get this cat to the front page
+  topic: Funny
+  terms: 1
+  mature: 0
+  tags: funny,cat
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var res = res.getBody();
+  
+  test("Status code is 200", function() {
+    expect(Boolean((responseCode.code === 200))).to.be.true;
+  });
+  test("Share was successful", function() {
+    expect(Boolean(res.data === true)).to.be.true;
+  });
+  
+  bru.setNextRequest('Album / Image Voting'); // Gallery -> Album / Image Voting
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Share an Album or Image to the Gallery.
+}

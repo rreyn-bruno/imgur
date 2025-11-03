@@ -1,0 +1,38 @@
+meta {
+  name: Reply Creation
+  type: http
+  seq: 5
+}
+
+post {
+  url: https://api.imgur.com/3/comment/{{commentId}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:multipart-form {
+  image_id: {{imageHash}}
+  comment: I'm a giraffe!
+  ~image_id: {{albumHash}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create a reply for the given comment.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  #### Parameters
+  
+  | Key      | Required | Description                                                    |
+  |----------|----------|----------------------------------------------------------------|
+  | image_id | required | The ID of the image or album in the gallery that you wish to comment on |
+  | comment  | required | The comment text, this is what will be displayed               |
+}

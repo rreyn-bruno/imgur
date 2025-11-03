@@ -1,0 +1,25 @@
+meta {
+  name: Verify User's E-mail
+  type: http
+  seq: 16
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/verifyemail
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Checks to see if user has verified their email address.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

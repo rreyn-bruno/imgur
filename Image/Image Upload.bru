@@ -1,0 +1,80 @@
+meta {
+  name: Image Upload
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://api.imgur.com/3/image
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+body:multipart-form {
+  image: @file(/home/flakrim/Downloads/GHJQTpX.jpeg)
+  type: file
+  title: Simple upload
+  description: This is a simple image upload in Imgur
+}
+
+script:pre-request {
+  bru.setEnvVar("clientId", "546c25a59c58ad7");
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var res = res.getBody();
+  
+  var imageHash = res.data.id;
+  var imageDeleteHash = res.data.deletehash;
+  test("Returns 7 char alphanumeric id", function() {
+    expect(Boolean(/^[a-z0-9]{7}$/i.test(imageHash))).to.be.true;
+  });
+  test("Returns 15 char alhpanumeric deletehash", function() {
+    expect(Boolean(/^[a-z0-9]{15}$/i.test(imageDeleteHash))).to.be.true;
+  });
+  
+  bru.setEnvVar('imageHash', imageHash);
+  bru.setEnvVar('imageDeleteHash', imageDeleteHash);
+  
+  bru.setNextRequest('Account Images'); // Account -> Account Images
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Upload a new image or video.
+  
+  #### Accepted Image Formats
+  
+  | MIME Type |
+  | --- |
+  | image/jpeg |
+  | image/jpg |
+  | image/gif |
+  | image/png |
+  | image/apng |
+  | image/tiff |
+  
+  #### Accepted Video Formats
+  
+  | MIME Type |
+  | --- |
+  | video/mp4 |
+  | video/webm |
+  | video/x-matroska |
+  | video/quicktime |
+  | video/x-flv |
+  | video/x-msvideo |
+  | video/x-ms-wmv |
+  | video/mpeg |
+}

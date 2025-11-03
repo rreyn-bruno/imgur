@@ -1,0 +1,25 @@
+meta {
+  name: Images
+  type: http
+  seq: 28
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/images/{{page}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Return all of the images associated with the account. You can page through the images by setting the page, this defaults to 0.
+  
+  #### Response Model: [Image](https://api.imgur.com/models/image)
+}

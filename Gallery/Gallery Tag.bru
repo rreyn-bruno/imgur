@@ -1,0 +1,23 @@
+meta {
+  name: Gallery Tag
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://api.imgur.com/3/gallery/t/{{tagName}}/{{sort}}/{{window}}/{{page}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Returns tag metadata, and posts tagged with the `tagName` provided
+}

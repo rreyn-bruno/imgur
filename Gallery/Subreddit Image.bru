@@ -1,0 +1,28 @@
+meta {
+  name: Subreddit Image
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.imgur.com/3/gallery/r/{{subreddit}}/{{subredditImageId}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  View a single image in the subreddit
+  
+  | Key       | Required | Value                         |
+  |-----------|----------|-------------------------------|
+  | subreddit | required | A valid subreddit name, ie `earthporn` |
+  | image_id  | required | The ID for the image.         |
+}

@@ -1,0 +1,50 @@
+meta {
+  name: Change Account Settings
+  type: http
+  seq: 14
+}
+
+put {
+  url: https://api.imgur.com/3/account/{{username}}/settings
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:multipart-form {
+  ~bio: Long time lurker...
+  ~public_images: false
+  ~messaging_enabled: true
+  ~album_privacy: public
+  ~accepted_gallery_terms: true
+  ~username: ImgurUser
+  ~show_mature: true
+  ~newsletter_subscribed: true
+  ~avatar: flavor/taco
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Updates the account settings for a given user, the user must be logged in.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  #### Parameters
+  
+  | Key                    | Required | Description                                                                           |
+  |------------------------|----------|---------------------------------------------------------------------------------------|
+  | bio                    | optional | The biography of the user, is displayed in the gallery profile page.                  |
+  | public_images          | optional | Set the users images to private or public by default                                  |
+  | messaging_enabled      | optional | true &#124; false - Allows the user to enable / disable private messages                   |
+  | album_privacy          | optional | (_deprecated_) public &#124; hidden &#124; secret - Sets the default privacy level of albums the users creates |
+  | accepted_gallery_terms | optional | true &#124; false - The user agreement to the Imgur Gallery terms.                         |
+  | username               | optional | A valid Imgur username (between 4 and 63 alphanumeric characters)                     |
+  | show_mature            | optional | true &#124; false - Toggle display of mature images in gallery list endpoints.             |
+  | newsletter_subscribed  | optional | true &#124; false - Toggle subscription to email newsletter.                               |
+}

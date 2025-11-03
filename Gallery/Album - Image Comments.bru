@@ -1,0 +1,62 @@
+meta {
+  name: Album / Image Comments
+  type: http
+  seq: 19
+}
+
+get {
+  url: https://api.imgur.com/3/gallery/{{galleryHash}}/comments/{{commentSort}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var res = res.getBody();
+  
+  test("Status code is 200", function() {
+    expect(Boolean((responseCode.code === 200))).to.be.true;
+  });
+  test("Comment retrieval was successful", function() {
+    expect(Boolean(res.success === true)).to.be.true;
+  });
+  
+  test("Returns Correct Comment ID", function() {
+    expect(Boolean(res.data[0] && res.data[0].id == bru.getEnvVar('commentId'))).to.be.true;
+  });
+  test("Returns Correct Image ID", function() {
+    expect(
+      Boolean(res.data[0] && res.data[0].image_id == bru.getEnvVar('galleryHash'))
+    ).to.be.true;
+  });
+  test("Returns Correct Comment Data", function() {
+    expect(
+      Boolean(res.data[0] && res.data[0].comment == bru.getEnvVar('commentText'))
+    ).to.be.true;
+  });
+  test("Returns Correct Author Username", function() {
+    expect(Boolean(res.data[0] && res.data[0].author == bru.getEnvVar('username'))).to.be.true;
+  });
+  // tests['Returns A Valid Platform'] = ["iphone", "android", "desktop", "mweb"].indexOf(res.data[0].platform) > -1;
+  
+  bru.setNextRequest('Remove from Gallery'); // Gallery -> Remove from Gallery
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get comments on an image or album in the gallery.
+  
+  `galleryHash` is the unique identifier of an album or image in the gallery.
+  
+  `commentSort` is one of `best` | `top` | `new` - defaults to `best`.
+}

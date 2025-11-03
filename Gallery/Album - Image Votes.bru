@@ -1,0 +1,45 @@
+meta {
+  name: Album / Image Votes
+  type: http
+  seq: 17
+}
+
+get {
+  url: https://api.imgur.com/3/gallery/{{galleryHash}}/votes
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var res = res.getBody();
+  
+  test("Status code is 200", function() {
+    expect(Boolean((responseCode.code === 200))).to.be.true;
+  });
+  test("Number of upvotes is 1", function() {
+    expect(Boolean(res.data.ups === 1)).to.be.true;
+  });
+  test("Number of downvotes is 0", function() {
+    expect(Boolean(res.data.downs === 0)).to.be.true;
+  });
+  
+  bru.setNextRequest('Album / Image Comment Creation'); // Gallery -> Album / Image Comment Creation
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get the vote information about an image
+  
+  #### Response Model: [Vote](https://api.imgur.com/models/vote)
+}

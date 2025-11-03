@@ -1,0 +1,40 @@
+meta {
+  name: Remove from Gallery
+  type: http
+  seq: 13
+}
+
+delete {
+  url: https://api.imgur.com/3/gallery/{{galleryHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var res = res.getBody();
+  
+  test("Status code is 200", function() {
+    expect(Boolean((responseCode.code === 200))).to.be.true;
+  });
+  test("Removal was successful", function() {
+    expect(Boolean(res.data === true && res.success === true)).to.be.true;
+  });
+  
+  bru.setNextRequest('Album Deletion (Authed)'); // Album -> Album Deletion (Authed)
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Remove an image from the public gallery. You must be logged in as the owner of the item to do this action.
+}

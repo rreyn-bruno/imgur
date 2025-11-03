@@ -1,0 +1,54 @@
+meta {
+  name: Album / Image Comment Creation
+  type: http
+  seq: 21
+}
+
+post {
+  url: https://api.imgur.com/3/gallery/{{galleryHash}}/comment
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:multipart-form {
+  comment: {{commentText}}
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var res = res.getBody();
+  
+  var commentId = res.data.id;
+  
+  test("Status code is 200", function() {
+    expect(Boolean((responseCode.code === 200))).to.be.true;
+  });
+  test("Comment creation was successful", function() {
+    expect(Boolean(res.success === true)).to.be.true;
+  });
+  
+  bru.setEnvVar('commentId', commentId);
+  
+  bru.setNextRequest('Album / Image Comment'); // Gallery -> Album / Image Comment
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  #### Parameters
+  
+  | Key     | Required | Value                    |
+  |---------|----------|--------------------------|
+  | comment | required | The text of the comment. |
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Favorite an Image
+  type: http
+  seq: 6
+}
+
+post {
+  url: https://api.imgur.com/3/image/{{imageHash}}/favorite
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Favorite an image with the given ID. The user is required to be logged in to favorite the image.
+  
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

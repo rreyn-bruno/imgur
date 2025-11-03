@@ -1,0 +1,25 @@
+meta {
+  name: Image Count
+  type: http
+  seq: 31
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/images/count
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Returns the total number of images associated with the account.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

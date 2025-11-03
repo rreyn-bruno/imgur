@@ -1,0 +1,41 @@
+meta {
+  name: Account Blocks
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://api.imgur.com/3/account/me/block
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  Accept: application/vnd.api+json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  List all accounts being blocked,
+  
+  #### Response:
+  ```
+  {
+    "data": {
+      "items": [
+        {
+          "url": "officialimguraffe"
+        }
+      ],
+      "next": null
+    },
+    "success": true,
+    "status": 200
+  }
+  
+  ```
+}

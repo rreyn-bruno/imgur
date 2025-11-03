@@ -1,0 +1,25 @@
+meta {
+  name: Account Settings
+  type: http
+  seq: 13
+}
+
+get {
+  url: https://api.imgur.com/3/account/me/settings
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Returns the account settings, only accessible if you're logged in as the user.
+  
+  
+}

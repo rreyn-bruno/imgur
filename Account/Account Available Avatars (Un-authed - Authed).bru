@@ -1,0 +1,26 @@
+meta {
+  name: Account Available Avatars (Un-authed / Authed)
+  type: http
+  seq: 11
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/available_avatars
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  ~Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  If unauthentiated, get list of default trophies a user can select from. The username need not exist to get the listing.
+  
+  If authenticated, get the list of available avatars for the given user.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Comment Count
+  type: http
+  seq: 26
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/comments/count
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Return a count of all of the comments associated with the account.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

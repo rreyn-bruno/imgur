@@ -1,0 +1,23 @@
+meta {
+  name: Gallery Image
+  type: http
+  seq: 15
+}
+
+get {
+  url: https://api.imgur.com/3/gallery/image/{{galleryImageHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get additional information about an image in the gallery.
+}

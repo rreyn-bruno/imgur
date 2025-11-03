@@ -1,0 +1,25 @@
+meta {
+  name: Comment
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://api.imgur.com/3/comment/{{commentId}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get information about a specific comment.
+  
+  #### Response Model: [Comment](https://api.imgur.com/models/comment)
+}

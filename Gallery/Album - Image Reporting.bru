@@ -1,0 +1,46 @@
+meta {
+  name: Album / Image Reporting
+  type: http
+  seq: 16
+}
+
+post {
+  url: https://api.imgur.com/3/gallery/image/{{galleryHash}}/report
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:multipart-form {
+  reason: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Report an Image in the gallery
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  #### Parameters
+  
+  | Key    | Required | Description                                       |
+  |--------|----------|---------------------------------------------------|
+  | reason | optional | An integer representing the reason for the report (see codes below) |
+  
+  
+  #### Report Reason Codes
+  
+  | Value | Description                         |
+  |-------|-------------------------------------|
+  | 1     | Doesn't belong on Imgur             |
+  | 2     | Spam                                |
+  | 3     | Abusive                             |
+  | 4     | Mature content not marked as mature |
+  | 5     | Pornography                         |
+}

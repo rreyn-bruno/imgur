@@ -1,0 +1,49 @@
+meta {
+  name: Account Favorites
+  type: http
+  seq: 9
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/favorites/{{page}}/{{favoritesSort}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+script:pre-request {
+  // // pm.setEnvironmentVariable("username", "postmanTestUser1");
+}
+
+script:post-response {
+  var jsonData = res.getBody();
+  
+  if (jsonData.status === 403) {
+      bru.setNextRequest("request_name");
+  } else {
+      // tests["Your test name"] = jsonData.value === 100;
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Returns the users favorited images, only accessible if you're logged in as the user.
+  
+  #### Response Model: [Gallery Image](https://api.imgur.com/models/gallery_image) OR [Gallery Album](https://api.imgur.com/models/gallery_album)
+  
+  *Note:* vote data ('ups', 'downs', and 'score') may be null if the favorited item hasn't been submitted to gallery
+  
+  
+  #### Parameters
+  
+  | Key  | Required | Description                                                                                     |
+  |------|----------|-------------------------------------------------------------------------------------------------|
+  | page | optional | integer - allows you to set the page number so you don't have to retrieve all the data at once. |
+  | sort | optional | 'oldest', or 'newest'. Defaults to 'newest'.                                                    |
+}

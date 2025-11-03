@@ -1,0 +1,79 @@
+meta {
+  name: Album Creation (Un-Authed / Authed)
+  type: http
+  seq: 4
+}
+
+post {
+  url: https://api.imgur.com/3/album
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  ~Authorization: Client-ID {{clientId}}
+}
+
+body:multipart-form {
+  ids[]: {{imageHash}}
+  title: My dank meme album
+  description: This albums contains a lot of dank memes. Be prepared.
+  cover: {{imageHash}}
+  ~ids[]: {{imageHash2}}
+  ~deletehashes[]: {{deleteHash}}
+  ~deletehashes[]: {{deleteHash2}}
+  ~privacy: public
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var res = res.getBody();
+  
+  var albumHash = res.data.id;
+  var albumDeleteHash = res.data.deletehash;
+  
+  test("Returns 7 char alphanumeric album id", function() {
+    expect(Boolean(/^[a-z0-9]{5}$/i.test(albumHash))).to.be.true;
+  });
+  test("Returns 15 char alhpanumeric album deletehash", function() {
+    expect(Boolean(/^[a-z0-9]{15}$/i.test(albumDeleteHash))).to.be.true;
+  });
+  
+  bru.setEnvVar('albumHash', albumHash);
+  bru.setEnvVar('galleryHash', albumHash);
+  bru.setEnvVar('albumDeleteHash', albumDeleteHash);
+  
+  test("Status code is 200", function() {
+    expect(Boolean((responseCode.code === 200))).to.be.true;
+  });
+  
+  bru.setNextRequest('Share with Community (Album)'); // Gallery -> Share with Community (Album)
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create a new album. Optional parameter of `ids[]` is an array of image ids to add to the album. If uploading anonymous images to an anonymous album please use the optional parameter of `deletehashes[]` rather than `ids[]`. Note: including the optional `deletehashes[]` parameter will also work for authenticated user albums. There is no need to duplicate image ids with their corresponding deletehash.
+  
+  This method is available without authenticating an account, and may be used merely by sending "Authorization: Client-ID {client_id}" in the request headers. Doing so will create an anonymous album which is not tied to an account.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  #### Parameters
+  
+  | Key            | Required | Description                                                                                                                          |
+  |----------------|----------|--------------------------------------------------------------------------------------------------------------------------------------|
+  | ids[]          | optional | The image ids that you want to be included in the album.                                                                             |
+  | deletehashes[] | optional | The deletehashes of the images that you want to be included in the album.                                                            |
+  | title          | optional | The title of the album                                                                                                               |
+  | description    | optional | The description of the album                                                                                                         |
+  | privacy        | optional | (_deprecated_) Sets the privacy level of the album. Values are : `public` &#124; `hidden` &#124; secret. Defaults to user's privacy settings for logged in users. |
+  | layout         | optional | (_deprecated_) Sets the layout to display the album. Values are : `blog` &#124; `grid` &#124; `horizontal` &#124; `vertical`                                               |
+  | cover          | optional | The ID of an image that you want to be the cover of the album                                                                        |
+}

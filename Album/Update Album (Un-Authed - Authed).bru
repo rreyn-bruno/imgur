@@ -1,0 +1,50 @@
+meta {
+  name: Update Album (Un-Authed / Authed)
+  type: http
+  seq: 5
+}
+
+put {
+  url: https://api.imgur.com/3/album/{{albumHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  ~Authorization: Client-ID {{clientId}}
+}
+
+body:multipart-form {
+  deletehashes: {{deleteHash}}
+  title: My dank meme album
+  description: This album contains a lot of dank memes. Be prepared.
+  cover: {{imageHash}}
+  ~ids[]: {{imageHash}}
+  ~ids[]: {{image2Hash}}
+  ~privacy: public
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update the information of an album. For anonymous albums, `albumHash` should be the deletehash that is returned at creation.
+  
+  If uploading anonymous images to an anonymous album please use the optional parameter of `deletehashes[]` rather than `ids[]`. Note: including the optional `deletehashes[]` parameter will also work for authenticated user albums. There is no need to duplicate image ids with their corresponding deletehash.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  #### Parameters
+  
+  | Key            | Required | Description                                                                                                                          |
+  |----------------|----------|--------------------------------------------------------------------------------------------------------------------------------------|
+  | ids[]          | optional | The image ids that you want to be included in the album.                                                                             |
+  | deletehashes[] | optional | The deletehashes of the images that you want to be included in the album.                                                            |
+  | title          | optional | The title of the album                                                                                                               |
+  | description    | optional | The description of the album                                                                                                         |
+  | privacy        | optional | (_deprecated_) Sets the privacy level of the album. Values are : `public` &#124; `hidden` &#124; secret. Defaults to user's privacy settings for logged in users. |
+  | layout         | optional | (_deprecated_) Sets the layout to display the album. Values are : `blog` &#124; `grid` &#124; `horizontal` &#124; `vertical`                                               |
+  | cover          | optional | The ID of an image that you want to be the cover of the album                                                                        |
+}

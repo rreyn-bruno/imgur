@@ -1,0 +1,27 @@
+meta {
+  name: Report
+  type: http
+  seq: 7
+}
+
+post {
+  url: https://api.imgur.com/3/comment/{{commentId}}/report
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:multipart-form {
+  reason: {{commentReportReason}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Report a comment for being inappropriate.
+}

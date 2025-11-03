@@ -1,0 +1,42 @@
+meta {
+  name: Image Deletion (Authed)
+  type: http
+  seq: 4
+}
+
+delete {
+  url: https://api.imgur.com/3/image/{{imageHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var res = res.getBody();
+  
+  test("Status code is 200", function() {
+    expect(Boolean((responseCode.code === 200))).to.be.true;
+  });
+  test("Image deletion was successful", function() {
+    expect(Boolean(res.success === true && res.data === true)).to.be.true;
+  });
+  
+  bru.setNextRequest('end'); // stop running tests by setting next request to an invalid name / id
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Deletes an image.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

@@ -1,0 +1,74 @@
+meta {
+  name: Generate Access Token
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://api.imgur.com/oauth2/token
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  refresh_token: {{refreshToken}}
+  client_id: {{clientId}}
+  client_secret: {{clientSecret}}
+  grant_type: refresh_token
+}
+
+script:pre-request {
+  let tokenStore = bru.getEnvVar("refreshTokenStore");
+  
+  // Bail early if we have no token store. 
+  // This is only used for imgur testing because monitors run hourly
+  // and we would hit a ratelimit if we didn't randomize the user
+  if (!tokenStore) {
+      return;
+  }
+  
+  function getRandomIntInclusive(min, max) {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+  
+  tokenStore = JSON.parse(tokenStore);
+  
+  const user = tokenStore[getRandomIntInclusive(0,9)];
+  
+  console.log(`using username ${user.username} with refresh token ${user.refreshToken} for testing`)
+  
+  bru.setEnvVar("username", user.username)
+  bru.setEnvVar("refreshToken", user.refreshToken)
+  
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var res = res.getBody();
+  
+  var accessToken = res.access_token;
+  var refreshToken = res.refresh_token;
+  test("Returns 40 char hex access token", function() {
+    expect(Boolean(/^[a-f0-9]{40}$/i.test(accessToken))).to.be.true;
+  });
+  test("Returns 40 char hex refresh token", function() {
+    expect(Boolean(/^[a-f0-9]{40}$/i.test(refreshToken))).to.be.true;
+  });
+  
+  bru.setEnvVar("accessToken", accessToken);
+  
+  bru.setNextRequest("Account Base"); // Account -> Account Base
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Given a user's refresh token, this endpoint generates an access token.
+}

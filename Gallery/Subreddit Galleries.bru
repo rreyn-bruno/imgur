@@ -1,0 +1,30 @@
+meta {
+  name: Subreddit Galleries
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://api.imgur.com/3/gallery/r/{{subreddit}}/{{sort}}/{{window}}/{{page}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  View gallery images for a subreddit
+  
+  | Key       | Required | Value                                                                                                        |
+  |-----------|----------|--------------------------------------------------------------------------------------------------------------|
+  | subreddit | required | pics - A valid subreddit name                                                                                |
+  | sort      | optional | `time` &#124; `top` - defaults to time                                                                                |
+  | page      | optional | integer - the data paging number                                                                             |
+  | window    | optional | Change the date range of the request if the sort is "top". Options are  `day` &#124; `week` &#124; `month` &#124; `year` &#124; `all`. Defaults to week |
+}

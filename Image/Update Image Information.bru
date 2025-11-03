@@ -1,0 +1,37 @@
+meta {
+  name: Update Image Information
+  type: http
+  seq: 5
+}
+
+post {
+  url: https://api.imgur.com/3/image/{{imageHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:multipart-form {
+  title: Heart
+  description: This is an image of a heart outline.
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Updates the title or description of an image.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  #### Parameters
+  
+  | Key         | Required | Description                   |
+  |-------------|----------|-------------------------------|
+  | title       | optional | The title of the image.       |
+  | description | optional | The description of the image. |
+}

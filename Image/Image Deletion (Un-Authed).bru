@@ -1,0 +1,33 @@
+meta {
+  name: Image Deletion (Un-Authed)
+  type: http
+  seq: 3
+}
+
+delete {
+  url: https://api.imgur.com/3/image/{{imageDeleteHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+script:post-response {
+  var res = res.getBody();
+  
+  test("Successful delete", function() {
+    expect(Boolean(res.success === true)).to.be.true;
+  });
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Deletes an image.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

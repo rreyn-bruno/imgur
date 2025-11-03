@@ -1,0 +1,34 @@
+meta {
+  name: Account Block Status
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.imgur.com/account/v1/{{username}}/block
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  Accept: application/vnd.api+json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Determine if the user making the request has blocked a username.
+  
+  #### Response:
+  ```
+  {
+    "data": {
+      "blocked": boolean
+    }
+  }
+  
+  ```
+}

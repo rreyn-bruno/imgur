@@ -1,0 +1,27 @@
+meta {
+  name: Replies
+  type: http
+  seq: 33
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/notifications/replies
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Returns all of the reply notifications for the user. Required to be logged in as that user.
+  
+  #### Response Model: [Notification](https://api.imgur.com/models/notification)
+  
+  #### Parameters
+  
+  | Key | Required | Value                                                                                          |
+  |-----|----------|------------------------------------------------------------------------------------------------|
+  | new | optional | boolean - `false` for all notifications, `true` for only non-viewed notification. Default is `true`. |
+}

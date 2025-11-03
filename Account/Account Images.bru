@@ -1,0 +1,45 @@
+meta {
+  name: Account Images
+  type: http
+  seq: 7
+}
+
+get {
+  url: https://api.imgur.com/3/account/me/images
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var images = res.getBody().data.map(function(image){
+      return image.id
+  });
+  
+  // grab the hash of the image that was just uploaded
+  var justUploadedImageHash = bru.getEnvVar("imageHash");
+  
+  test("Status code is 200", function() {
+      expect(Boolean((responseCode.code === 200))).to.be.true;
+  });
+  test("Response includes the previously uploaded image", function() {
+      expect(Boolean(images.indexOf(justUploadedImageHash) > -1)).to.be.true;
+  });
+  
+  bru.setNextRequest('Album Creation (Un-Authed / Authed)'); // Album -> Album Creation (Un-Authed / Authed)
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  To make requests for the current account, you may use `me` as the `{{username}}` parameter. For example, `https://api.imgur.com/3/account/me/images` will request all the images for the account that is currently authenticated.
+}

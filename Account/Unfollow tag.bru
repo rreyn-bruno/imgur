@@ -1,0 +1,24 @@
+meta {
+  name: Unfollow tag
+  type: http
+  seq: 35
+}
+
+delete {
+  url: https://api.imgur.com/3/account/me/follow/tag/{{tagName}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Unfollows the {{tagName}} specified for the currently logged in user.
+  
+}

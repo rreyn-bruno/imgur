@@ -1,0 +1,25 @@
+meta {
+  name: Image
+  type: http
+  seq: 29
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/image/{{imageId}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Return information about a specific image. This endpoint works the same as the [Image Endpoint](https://api.imgur.com/endpoints/image/). You can use any of the additional actions that the image endpoint with this endpoint.
+  
+  #### Response Model: [Image](https://api.imgur.com/models/image)
+}

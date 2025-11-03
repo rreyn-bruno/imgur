@@ -1,0 +1,43 @@
+meta {
+  name: Album Deletion (Authed)
+  type: http
+  seq: 7
+}
+
+delete {
+  url: https://api.imgur.com/3/album/{{albumHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var res = res.getBody();
+  
+  test("Status code is 200", function() {
+    expect(Boolean((responseCode.code === 200))).to.be.true;
+  });
+  test("Album deletion was successful", function() {
+    expect(Boolean(res.success === true && res.data === true)).to.be.true;
+  });
+  
+  bru.setNextRequest('Image Deletion (Authed)'); // Image -> Image Deletion (Authed)
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Delete an album with a given ID. You are required to be logged in as the user to delete the album.
+  
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

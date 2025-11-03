@@ -1,0 +1,32 @@
+meta {
+  name: Comment IDs
+  type: http
+  seq: 25
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/comments/ids/{{sort}}/{{page}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Return an array of all of the comment IDs.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  #### Parameters
+  
+  | Key  | Required | Value                                                         |
+  |------|----------|---------------------------------------------------------------|
+  | commentSort | optional | `best`, `worst`, `oldest`, or `newest`. Defaults to `newest`. |
+  | page | optional | Page number (50 items per page). Defaults to `0`.               |
+}

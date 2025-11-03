@@ -1,0 +1,25 @@
+meta {
+  name: Gallery Album
+  type: http
+  seq: 14
+}
+
+get {
+  url: https://api.imgur.com/3/gallery/album/{{galleryHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get additional information about an album in the gallery.
+  
+  #### Response Model: [Gallery Album](https://api.imgur.com/models/gallery_album)
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Set Album Images (Un-Authed)
+  type: http
+  seq: 9
+}
+
+post {
+  url: https://api.imgur.com/3/album/{{albumDeleteHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+body:multipart-form {
+  deletehashes[]: {{imageDeleteHash}}
+  deletehashes[]: {{imageDeleteHash2}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Sets the images for an album, removes all other images and only uses the images in this request.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  #### Parameters
+  
+  | Key   | Required | Description                                           |
+  |-------|----------|-------------------------------------------------------|
+  | deletehashes[] | required | The image deletehashes that you want to be added to the album. |
+}

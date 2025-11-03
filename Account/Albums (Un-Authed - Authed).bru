@@ -1,0 +1,31 @@
+meta {
+  name: Albums (Un-Authed / Authed)
+  type: http
+  seq: 18
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/albums/{{page}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+  ~Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get all the albums associated with the account. Must be logged in as the user to see secret and hidden albums.
+  
+  #### Response Model: [Album](https://api.imgur.com/models/album)
+  
+  #### Parameters
+  | Key  | Required | Description                                                                                     |
+  |------|----------|-------------------------------------------------------------------------------------------------|
+  | page | optional | integer - allows you to set the page number so you don't have to retrieve all the data at once. |
+}

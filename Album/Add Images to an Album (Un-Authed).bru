@@ -1,0 +1,36 @@
+meta {
+  name: Add Images to an Album (Un-Authed)
+  type: http
+  seq: 11
+}
+
+post {
+  url: https://api.imgur.com/3/album/{{albumDeleteHash}}/add
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+body:multipart-form {
+  deletehashes[]: {{imageDeleteHash}}
+  deletehashes[]: {{imageDeleteHash2}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Takes parameter, `deletehashes[]`, as an array of deletehashes to add to the album. Alternatively, the `deletehashes` parameter can take a comma delimted string of deletehashes.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  #### Parameters
+  
+  | Key   | Required | Description                                           |
+  |-------|----------|-------------------------------------------------------|
+  | deletehashes[] | required | The image deletehashes that you want to be added to the album. The [] represents the ability to use this variable as an array. |
+}

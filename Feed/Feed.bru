@@ -1,0 +1,25 @@
+meta {
+  name: Feed
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://api.imgur.com/3/feed
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Returns the account settings, only accessible if you're logged in as the user.
+  
+  
+}

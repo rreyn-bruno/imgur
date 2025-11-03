@@ -1,0 +1,41 @@
+meta {
+  name: Account Delete (me)
+  type: http
+  seq: 36
+}
+
+post {
+  url: https://{{hostname}}/3/account/me/delete?client_id={{clientId}}
+  body: json
+  auth: inherit
+}
+
+params:query {
+  client_id: {{clientId}}
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+  	"password": "",
+  	"reasons": [
+  		"Reason #1",
+  		"Reason #2"
+  	],
+  	"feedback": "MOAR CATGIFS"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Delete the account of the auth'd user with delete feedback.
+  
+  note: password is left blank to avoid accidental account deletion, to delete account you must add account password to body.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Comment Deletion
+  type: http
+  seq: 27
+}
+
+delete {
+  url: https://api.imgur.com/3/account/{{username}}/comment/{{commentId}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Delete a comment. You are required to be logged in as the user whom created the comment.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

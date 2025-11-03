@@ -1,0 +1,25 @@
+meta {
+  name: Comment Deletion
+  type: http
+  seq: 3
+}
+
+delete {
+  url: https://api.imgur.com/3/comment/{{commentId}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Delete a comment by the given id.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

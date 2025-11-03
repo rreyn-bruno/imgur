@@ -1,0 +1,25 @@
+meta {
+  name: Album Images
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://api.imgur.com/3/album/{{albumHash}}/images
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Return all of the images in the album.
+  
+  #### Response Model: [Image](https://api.imgur.com/models/image)
+}

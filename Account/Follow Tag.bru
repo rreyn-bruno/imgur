@@ -1,0 +1,23 @@
+meta {
+  name: Follow Tag
+  type: http
+  seq: 34
+}
+
+post {
+  url: https://api.imgur.com/3/account/me/follow/tag/{{tagName}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Follows the {{tagName}} specified for the currently logged in user.
+}

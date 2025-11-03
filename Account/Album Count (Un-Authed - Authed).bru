@@ -1,0 +1,26 @@
+meta {
+  name: Album Count (Un-Authed / Authed)
+  type: http
+  seq: 21
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/albums/count
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+  ~Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Return the total number of albums associated with the account.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

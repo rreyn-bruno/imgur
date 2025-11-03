@@ -1,0 +1,31 @@
+meta {
+  name: Share with Community (Image)
+  type: http
+  seq: 11
+}
+
+post {
+  url: https://api.imgur.com/3/gallery/image/{{imageHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:multipart-form {
+  title: Get this cat to the front page
+  topic: Funny
+  terms: 1
+  tags: funny,cat
+  ~mature: 0
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Share an Album or Image to the Gallery.
+}

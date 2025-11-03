@@ -1,0 +1,31 @@
+meta {
+  name: Gallery Tags
+  type: http
+  seq: 5
+}
+
+get {
+  url: https://api.imgur.com/3/tags
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+script:post-response {
+  bru.setNextRequest('Image/Image Upload');
+  
+  test("test test", function() {
+    expect(Boolean(true)).to.be.true;
+  });
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Gets a list of default tags
+}

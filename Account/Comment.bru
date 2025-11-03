@@ -1,0 +1,23 @@
+meta {
+  name: Comment
+  type: http
+  seq: 24
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/comment/{{commentId}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Return information about a specific comment. This endpoint works the same as the [Comment Endpoint](https://api.imgur.com/endpoint/comment/). You can use any of the additional actions that the comment endpoint allows on this end point.
+}

@@ -1,0 +1,37 @@
+meta {
+  name: Add Images to an Album (Authed)
+  type: http
+  seq: 12
+}
+
+post {
+  url: https://api.imgur.com/3/album/{{albumHash}}/add
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:multipart-form {
+  ids[]: {{imageHash}}
+  ids[]: {{imageHash2}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Adds the images to an album. You must specify ids[] or deletehashes[] in order to add an image to an album.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  #### Parameters
+  
+  | Key            | Required | Description                                             |
+  |----------------|----------|---------------------------------------------------------|
+  | ids[]          | optional | The image ids that you want to be added to the album.   |
+  | deletehashes[] | optional | The image deletehashes that you want to be added to the album. |
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Image Deletion
+  type: http
+  seq: 32
+}
+
+delete {
+  url: https://api.imgur.com/3/account/{{username}}/image/{{deleteHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Deletes an Image. This requires a delete hash rather than an ID.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

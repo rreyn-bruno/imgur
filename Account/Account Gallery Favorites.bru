@@ -1,0 +1,33 @@
+meta {
+  name: Account Gallery Favorites
+  type: http
+  seq: 8
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/gallery_favorites/{{page}}/{{favoritesSort}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Return the images the user has favorited in the gallery.
+  
+  #### Response Model: [Gallery Image](https://api.imgur.com/models/gallery_image) OR [Gallery Album](https://api.imgur.com/models/gallery_album)
+  
+  
+  #### Parameters
+  
+  | Key  | Required | Description                                                                                     |
+  |------|----------|-------------------------------------------------------------------------------------------------|
+  | page | optional | integer - allows you to set the page number so you don't have to retrieve all the data at once. |
+  | favoriteSort | optional | `oldest`, or `newest`. Defaults to `newest`.                                                    |
+}

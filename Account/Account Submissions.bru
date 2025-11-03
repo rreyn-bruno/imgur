@@ -1,0 +1,25 @@
+meta {
+  name: Account Submissions
+  type: http
+  seq: 10
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/submissions/{{page}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Return the images a user has submitted to the gallery. You can add sorting as well after paging. Sorts can be: newest (default), oldest, worst, best. 
+  
+  #### Response Model: [Gallery Image](https://api.imgur.com/models/gallery_image) OR [Gallery Album](https://api.imgur.com/models/gallery_album)
+}

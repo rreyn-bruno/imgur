@@ -1,0 +1,55 @@
+meta {
+  name: Gallery Search
+  type: http
+  seq: 9
+}
+
+get {
+  url: https://api.imgur.com/3/gallery/search/{{sort}}/{{window}}/{{page}}?q=cats
+  body: multipartForm
+  auth: inherit
+}
+
+params:query {
+  q: cats
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Search the gallery with a given query string.
+  
+  
+  #### Parameters
+  | Key    | Required | Value                                                                                                        |
+  |--------|----------|--------------------------------------------------------------------------------------------------------------|
+  | sort   | optional | time &#124; viral &#124; top - defaults to time                                                                        |
+  | window | optional | Change the date range of the request if the sort is 'top', day &#124; week &#124; month &#124; year &#124; all, defaults to all. |
+  | page   | optional | integer - the data paging number                                                                             |
+  
+  
+  #### Simple Search Query Parameters
+  
+  | Key | Value                                                                                                                                                                                                                                                                                    |
+  |-----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+  | q   | Query string (note: if advanced search parameters are set, this query string is ignored). This parameter also supports boolean operators (AND, OR, NOT) and indices (tag: user: title: ext: subreddit: album: meme:). An example compound query would be 'title: cats AND dogs ext: gif' |
+  
+  
+  
+  #### Advanced Search Query Parameters
+  
+  | Key       | Value                                                                                                                                                                                                |
+  |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+  | q_all     | Search for all of these words (and)                                                                                                                                                                  |
+  | q_any     | Search for any of these words (or)                                                                                                                                                                   |
+  | q_exactly | Search for exactly this word or phrase                                                                                                                                                               |
+  | q_not     | Exclude results matching this                                                                                                                                                                        |
+  | q_type    | Show results for any file type, jpg  &#124; png  &#124; gif  &#124; anigif (animated gif)  &#124; album                                                                                                                      |
+  | q_size_px | Size ranges, small (500 pixels square or less)  &#124; med (500 to 2,000 pixels square)  &#124; big (2,000 to 5,000 pixels square)  &#124; lrg (5,000 to 10,000 pixels square)  &#124; huge (10,000 square pixels and above) |
+}

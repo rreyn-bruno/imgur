@@ -1,0 +1,25 @@
+meta {
+  name: Album Deletion
+  type: http
+  seq: 22
+}
+
+delete {
+  url: https://api.imgur.com/3/account/{{username}}/album/{{albumHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Delete an Album with a given id.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

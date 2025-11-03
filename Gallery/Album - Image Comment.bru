@@ -1,0 +1,56 @@
+meta {
+  name: Album / Image Comment
+  type: http
+  seq: 20
+}
+
+get {
+  url: https://api.imgur.com/3/gallery/{{galleryHash}}/comment/{{commentId}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+script:post-response {
+  // This endpoint is critical to the test flow, 
+  // so this stops the request cycle if any of these tests error.
+  bru.setNextRequest('end');
+  
+  var res = res.getBody();
+  
+  var commentId = res.data.id;
+  
+  test("Status code is 200", function() {
+    expect(Boolean((responseCode.code === 200))).to.be.true;
+  });
+  test("Comment retrieval was successful", function() {
+    expect(Boolean(res.success === true)).to.be.true;
+  });
+  
+  test("Returns Correct Comment ID", function() {
+    expect(Boolean(res.data.id == bru.getEnvVar('commentId'))).to.be.true;
+  });
+  test("Returns Correct Image ID", function() {
+    expect(Boolean(res.data.image_id == bru.getEnvVar('galleryHash'))).to.be.true;
+  });
+  test("Returns Correct Comment Data", function() {
+    expect(Boolean(res.data.comment == bru.getEnvVar('commentText'))).to.be.true;
+  });
+  test("Returns Correct Author Username", function() {
+    expect(Boolean(res.data.author == bru.getEnvVar('username'))).to.be.true;
+  });
+  // tests['Returns A Valid Platform'] = ["iphone", "android", "desktop", "mweb"].indexOf(res.data.platform) > -1;
+  
+  bru.setNextRequest('Album / Image Comments'); // Gallery -> Album / Image Comment
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Information about a specific comment. This action also allows any of the additional actions provided in the [Comment Endpoint](https://api.imgur.com/endpoints/comment).
+}

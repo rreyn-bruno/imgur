@@ -1,0 +1,37 @@
+meta {
+  name: Remove Images from an Album (Authed)
+  type: http
+  seq: 14
+}
+
+post {
+  url: https://api.imgur.com/3/album/{{albumHash}}/remove_images
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:multipart-form {
+  ids[]: {{imageHash}}
+  ids[]: {{imageHash2}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Takes parameter, `ids[]`, as an array of ids and removes from the album.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+  
+  
+  #### Parameters
+  
+  | Key   | Required | Description                                           |
+  |-------|----------|-------------------------------------------------------|
+  | ids[] | required | The image ids that you want to be removed from the album. |
+}

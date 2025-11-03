@@ -1,0 +1,25 @@
+meta {
+  name: Album Deletion (Un-Authed)
+  type: http
+  seq: 6
+}
+
+delete {
+  url: https://api.imgur.com/3/album/{{albumDeleteHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Delete an album with a given deletehash.
+  
+  #### Response Model: [Basic](https://api.imgur.com/models/basic)
+}

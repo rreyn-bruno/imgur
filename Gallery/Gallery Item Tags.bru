@@ -1,0 +1,25 @@
+meta {
+  name: Gallery Item Tags
+  type: http
+  seq: 7
+}
+
+get {
+  url: https://api.imgur.com/3/gallery/{{galleryHash}}/tags
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  | Key | Required | Value                  |
+  |-----|----------|------------------------|
+  | id  | required | ID of the gallery item |
+}

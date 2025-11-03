@@ -1,0 +1,28 @@
+meta {
+  name: Update Gallery Item Tags
+  type: http
+  seq: 8
+}
+
+post {
+  url: https://api.imgur.com/3/gallery/tags/{{galleryHash}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:multipart-form {
+  id: {{galleryHash}}
+  tags: funny,cats
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update the tags for a post in the gallery
+}

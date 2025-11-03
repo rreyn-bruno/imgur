@@ -1,0 +1,25 @@
+meta {
+  name: Replies
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://api.imgur.com/3/comment/{{commentId}}/replies
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Client-ID {{clientId}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get the comment with all of the replies for the comment.
+  
+  #### Response Model: [Comment](https://api.imgur.com/models/comment)
+}

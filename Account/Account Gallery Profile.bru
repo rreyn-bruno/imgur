@@ -1,0 +1,25 @@
+meta {
+  name: Account Gallery Profile
+  type: http
+  seq: 15
+}
+
+get {
+  url: https://api.imgur.com/3/account/{{username}}/settings
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Returns the totals for the gallery profile.
+  
+  #### Response Model: [Gallery Profile](https://api.imgur.com/models/gallery_profile)
+}
